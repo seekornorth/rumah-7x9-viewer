@@ -1,6 +1,6 @@
 # Rumah 7 × 9 m
 
-**[Buka viewer 3D interaktif](https://rumah-7x9-seekornorth.poisednote2048.chatgpt.site)** · [Unduh HTML offline](https://github.com/seekornorth/rumah-7x9-viewer/raw/refs/heads/main/index.html)
+**[Viewer 3D di GitHub Pages](https://seekornorth.github.io/rumah-7x9-viewer/)** (setelah Pages aktif) · [Unduh HTML offline](https://github.com/seekornorth/rumah-7x9-viewer/raw/refs/heads/main/index.html)
 
 Viewer interaktif untuk satu rumah dengan dua kamar, dua kamar mandi dan dapur. Buka **index.html** di browser atau tempatkan di hosting statis. Di GitHub Pages pilih **Deploy from a branch → main → / (root)**. Semua aset sudah di dalam HTML. Setelah diunduh, file bisa dibuka secara lokal tanpa jaringan pada browser yang menjalankan JavaScript lokal.
 

@@ -1,0 +1,1 @@
+{"name":"rumah-7x9-viewer","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node build.mjs"},"devDependencies":{"esbuild":"0.28.2","fflate":"0.8.4","three":"0.160.1","lucide":"1.96.0","jpeg-js":"0.4.4"}}

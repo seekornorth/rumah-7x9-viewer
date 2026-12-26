@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rumah 7 × 9 m · Penjelajah 3D</title>
+<style>
+*{box-sizing:border-box}html{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#192e32;--teal:#006d65;--border:#d9e1e1;--pale:#e2f3ef;--shadow:0 3px 14px #203d4214,0 1px 3px #203d420c}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:white}
+button,input{font:inherit;color:inherit}button{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:10px;background:transparent;min-height:40px;min-width:40px;padding:0 11px;cursor:pointer;gap:8px;font-size:.89rem;font-weight:600;white-space:nowrap}
+button:disabled{opacity:.4;cursor:default}button:focus-visible,summary:focus-visible,input:focus{outline:3px solid #13a197;outline-offset:1px}
+@media(hover:hover){button:hover:not(:disabled),summary:hover{background:#edf4f3}}
+button[aria-pressed=true]{color:var(--teal);background:var(--pale)}
+button.primary,button.primary:hover:not(:disabled){background:var(--teal);color:white}svg{width:20px;height:20px;flex:none;display:block}
+[hidden]{display:none!important}header,footer,.row,.tools,.float,.title{display:flex;align-items:center}header{gap:8px;padding:13px 24px;border-bottom:1px solid var(--border)}
+.logo{width:42px;height:42px;margin-right:5px}.title{align-items:flex-start;flex-direction:column;gap:3px;flex:1}h1{margin:0;font-size:1.18rem;letter-spacing:-.035em}
+small{color:#53676d;font-size:.804rem}header #objects{border:1px solid var(--border)}#count{border-radius:6px;background:#ecf1f0;color:#37555b;padding:2px 6px;font-size:.79rem}
+main{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 53% 40%,#fafcfb,#e7eded);isolation:isolate}
+main:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#50696a24 .8px,transparent 1px);background-size:21px 21px;mask-image:linear-gradient(#0008,black)}
+canvas{width:100%;height:100%;display:block;position:relative;touch-action:none;cursor:grab;outline:0}
+canvas.drag{cursor:grabbing}canvas.pan{cursor:move}
+.float,aside{position:absolute;background:#fffffff7;box-shadow:var(--shadow);border:1px solid #d6dfde;border-radius:14px;padding:4px}
+.tools{top:18px;left:20px;gap:2px}.tools button{font-size:.865rem}.tools svg{width:18px}
+#dock{right:20px;top:50%;transform:translateY(-50%);flex-direction:column;gap:3px}#dock hr{margin:1px;border:none;height:1px;background:var(--border);width:75%}
+#hint{position:absolute;bottom:15px;left:20px;pointer-events:none;font-size:.8125rem;color:#3f575d;background:#f6f9f9dc;border-radius:7px;padding:6px 10px}
+#selection{bottom:16px;left:50%;transform:translateX(-50%);gap:5px;max-width:96%;padding:7px}
+#selected{padding:2px 9px;min-width:0}#selected b{display:block;font-size:.9rem;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#restore{top:18px;right:20px}#restore button{font-size:.83rem}
+aside{top:12px;right:12px;bottom:12px;width:min(344px,calc(100% - 24px));display:flex;flex-direction:column;padding:15px;z-index:4}
+.row{gap:7px}.row b,.row h2{flex:1;margin:0}h2{font-size:1.1rem}input{width:100%;padding:11px;border:1px solid var(--border);border-radius:9px;margin:10px 0;font-size:1rem}
+#list{overflow:auto;flex:1;overscroll-behavior:contain;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:10px}
+#list button{text-align:left;justify-content:flex-start;white-space:normal;line-height:1.35;font-size:.875rem}#list .row>:first-child{flex:1}#list .row.sub button:first-child{font-weight:400;padding-left:29px}
+#list .group{border-top:1px solid #ecf0f0}#list svg{width:17px}.muted{color:#66797d;text-decoration:line-through}
+footer{padding:13px 15px max(13px,env(safe-area-inset-bottom));gap:10px;border-top:1px solid var(--border)}footer>button{border:1px solid var(--border);padding:0}
+nav{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;flex:1;padding:3px;overscroll-behavior:contain}nav::-webkit-scrollbar{display:none}
+nav button{width:115px;flex:none;flex-direction:column;padding:3px 3px 7px;border:2px solid transparent;gap:6px;font-size:.86rem;border-radius:13px}nav button[aria-pressed=true]{border-color:var(--teal)}
+nav img{width:100%;height:64px;border-radius:8px;background:#eff3f3;object-fit:contain;pointer-events:none}
+dialog{max-width:min(430px,93%);color:inherit;border:0;padding:21px;border-radius:18px;box-shadow:var(--shadow);line-height:1.48}dialog::backdrop{background:#13262966}dialog p:last-child{margin-bottom:0}
+@media(max-width:760px){
+header{padding:10px;gap:2px}.logo{width:35px;height:35px}h1{font-size:1rem}.title small{font-size:.75rem}header button{padding:0 8px}#count{display:none}
+footer{gap:3px;padding:7px 4px max(7px,env(safe-area-inset-bottom))}nav{gap:5px}nav button{width:96px;font-size:.80rem;gap:4px}nav img{height:49px}
+footer>button{min-width:27px;border:0}.tools{top:10px;left:50%;transform:translateX(-50%)}.tools button{font-size:.81rem;padding:0 10px;gap:5px}
+#dock{right:8px;top:auto;bottom:10px;transform:none;flex-direction:row;padding:2px}#dock hr{width:1px;height:24px}
+#hint{display:none}#selection{bottom:66px;flex-wrap:wrap;width:max-content;justify-content:center}#selected{width:100%;text-align:center}#selected small{margin-right:6px}#selected b{display:inline}
+#restore{top:68px;right:10px}#restore button{min-height:34px}aside{padding:10px}
+}
+@media(max-width:390px){header #objects span{display:none}header #objects{padding:0;border:0}.tools button{padding:0 7px}}
+@media(max-height:520px){header{padding:3px 12px}.logo{width:32px;height:32px}.title small,nav img,#hint{display:none}footer{padding:0 5px}nav button{width:auto;padding:0 10px}.tools{top:7px;left:7px;transform:none}.tools button{min-height:34px}#dock{top:auto;bottom:7px;right:7px;transform:none;flex-direction:row}#dock hr{display:none}#selection{left:8px;bottom:8px;transform:none;max-width:calc(100% - 207px);flex-wrap:wrap}#restore{top:7px;right:7px}}
+</style></head>
+<body>
+<header>
+<svg class="logo" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#006d65"/><path d="M8 18 22 10 36 18 22 26Z" fill="#b0ede0"/><path d="M8 21 20.5 28V36L8 29Z" fill="#fff"/><path d="M36 21 23.5 28V36L36 29Z" fill="#67c9b7"/></svg>
+<div class="title"><h1>Rumah 7 × 9 m</h1><small>63 m² lahan · 2 kamar</small></div>
+<button id="objects" data-icon="Layers" title="Daftar objek"><span>Objek</span><b id="count">93</b></button>
+<button id="help" data-icon="CircleHelp" title="Panduan"></button><button id="fs" data-icon="Maximize" title="Layar penuh"></button>
+</header>
+<main>
+<canvas tabindex="0" aria-label="Model rumah 3D. Seret untuk memutar, ketuk untuk memilih."></canvas>
+<div class="float tools"><button id="roof" data-icon="House" title="Tampilkan atau sembunyikan atap">Atap</button><button id="ceiling" data-icon="Layers2" title="Tampilkan atau sembunyikan plafon">Plafon</button><button id="cut" data-icon="Scissors" title="Potongan horizontal 1,21 m">Potongan</button></div>
+<div class="float" id="restore" hidden><button id="undo" data-icon="Undo2" title="Urungkan"></button><button id="unhide"></button></div>
+<div class="float" id="dock"><button id="plus" title="Perbesar" data-icon="Plus"></button><button id="minus" title="Perkecil" data-icon="Minus"></button><hr><button id="pan" title="Mode geser" data-icon="Hand"></button><button id="reset" title="Posisi awal kamera" data-icon="Scan"></button></div>
+<div id="hint">Seret untuk memutar · Klik objek untuk memilih</div>
+<div id="selection" class="float" hidden><div id="selected" aria-live="polite"></div><button id="hide" data-icon="EyeOff" class="primary">Sembunyikan</button><button id="solo" data-icon="Focus">Isolasi</button><button id="clear" data-icon="X" title="Batal pilih"></button></div>
+<aside hidden><div class="row"><h2>Objek</h2><button id="close" data-icon="X" title="Tutup panel"></button></div>
+<input type="search" placeholder="Cari atap, sofa, pintu…" aria-label="Cari objek">
+<div id="list"></div><div class="row"><button id="back" data-icon="Undo2">Urungkan</button><button class="primary" id="all">Tampilkan semua</button></div></aside>
+</main>
+<footer><button id="prev" title="Tampilan sebelumnya" data-icon="ChevronLeft"></button><nav aria-label="Pilih tampilan"></nav><button id="next" title="Tampilan berikutnya" data-icon="ChevronRight"></button></footer>
+<dialog><div class="row"><h2>Panduan viewer</h2><button id="dismiss" data-icon="X" title="Tutup panduan"></button></div>
+<p>Pilih gambar di bawah atau tekan tombol panah kiri dan kanan. Seret model untuk memutar. Di dalam ruangan, seret untuk melihat sekeliling.</p>
+<p>Cubit atau gulir untuk memperbesar. Geser dengan dua jari, klik kanan sambil menyeret, atau aktifkan ikon tangan. Tekan R untuk mengatur ulang kamera.</p>
+<p>Ketuk objek untuk menyembunyikan atau melihatnya sendiri. Buka <b>Objek</b> untuk mengatur satu kelompok sekaligus. Tekan Esc untuk menutup pilihan.</p>
+<p>Warna hijau berarti aktif. <b>Potongan</b> memotong rumah pada tinggi 1,21 m. Untuk melihat dari atas dengan dinding utuh, pilih <b>Atas</b>, lalu matikan atap dan plafon.</p><small id="engine"></small></dialog>
+<noscript>Aktifkan JavaScript untuk melihat model.</noscript><script>/*JS*/</script></body></html>
